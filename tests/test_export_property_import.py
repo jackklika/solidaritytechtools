@@ -1,5 +1,6 @@
 import csv
 import io
+import os
 import stat
 import sys
 from pathlib import Path
@@ -130,4 +131,5 @@ def test_cli_from_stdin_uses_read_only_api(tmp_path: Path, monkeypatch: pytest.M
             [exporter.USER_ID_COLUMN, *fields],
             ["1", "0001", "0002"],
         ]
-    assert stat.S_IMODE(output.stat().st_mode) == 0o600
+    if os.name == "posix":
+        assert stat.S_IMODE(output.stat().st_mode) == 0o600

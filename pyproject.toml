@@ -34,7 +34,8 @@ analysis = [
 
 [dependency-groups]
 dev = [
-    "pre-commit>=4.6.0",
+    # pre-commit's virtualenv dependency needs Python 3.11+ to resolve a patched filelock.
+    "pre-commit>=4.6.0; python_version >= '3.11'",
     "pytest>=9.1.1",
     "pytest-cov>=7.1.0",
     "ruff>=0.15.20",

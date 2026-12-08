@@ -248,6 +248,7 @@ for person in people:
 1. Clone the repo 
 1. Run `uv sync`
 1. Install pre-commit hooks (`uv run pre-commit install`) and make sure they run on commit - If you don't, your changes will likely break CICD.
+   If your project environment is Python 3.10, run `uvx --python 3.14 pre-commit install` instead.
 1. Start coding and make a MR :)
 1. Add some tests around your functionality
 1. Ensure all tests and github workflows are passing before requesting review, including `ty`, `ruff format`, and `ruff check`.
