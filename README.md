@@ -196,6 +196,39 @@ from solidaritytechtools.utils.csv_tools import get_emails_from_csv
 emails = get_emails_from_csv("contacts.csv")
 ```
 
+#### Property IDs for a People import
+
+[`examples/export_property_import.py`](examples/export_property_import.py) prepares a
+Solidarity Tech People import CSV. It reads Solidarity Tech to skip unknown contact IDs,
+existing values that are already correct, and conflicts. It never updates Solidarity Tech.
+Set `ST_API_KEY` before running it.
+
+If you already know which property belongs to each contact, supply a CSV with
+`user_id,pin,network_id` (`network_id` is optional). No address export or city file is needed.
+Use `--links -` to pipe the same CSV format instead of saving an input file.
+
+```sh
+uv run python examples/export_property_import.py --links matched-ids.csv --output property-import.csv
+```
+
+To match by address instead, pass `--address-export` with a LandlordMapper Milwaukee
+address export. Add `--mai` with a Milwaukee Master Address Index CSV to require that
+the city index also agrees on the property PIN. MAI does not verify landlord network IDs.
+
+```sh
+uv run python examples/export_property_import.py \
+    --address-export addresses.csv --mai mai.csv --output property-test.csv --limit 10
+```
+
+The destination fields must already exist as organization-level single-line text properties.
+The default keys are `landlordmapper_matched_property_tax_id` and
+`landlordmapper_principal_landlord_network_id`; override them with `--property-field`
+and `--network-field` if needed. In the [People importer](https://www.solidarity.tech/docs/import-people),
+match by **Solidarity Tech User ID**, map only those two properties, and enable
+**Don't Overwrite** on both. Blank cells leave existing values alone. Test a small import
+and confirm it updated existing records without creating contacts before importing the rest.
+Keep input and output data out of version control.
+
 ### JSON Export Tools
 
 The library includes tools for validating and parsing Solidarity Tech JSON export files into structured models.
